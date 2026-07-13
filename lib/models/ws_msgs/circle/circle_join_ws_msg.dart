@@ -4,9 +4,9 @@
 
 import 'package:act_dart_utility/act_dart_utility.dart';
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_seq_id_ws_msg.dart';
-import 'package:brorum/models/network/circle/abs_circle_ws_msg.dart';
-import 'package:brorum/models/network/circle/mixin_member_name_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_seq_id_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/abs_circle_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/mixin_member_name_ws_msg.dart';
 
 /// This class represents the websocket message sent by the client to ask to join a circle.
 class CircleJoinWsMsg extends AbsCircleWsMsg<CircleJoinWsMsg>

@@ -4,11 +4,11 @@
 
 import 'package:act_dart_utility/act_dart_utility.dart';
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/circle/abs_circle_ws_msg.dart';
-import 'package:brorum/models/network/circle/circle_member_model.dart';
-import 'package:brorum/models/network/circle/circle_replica_info_model.dart';
-import 'package:brorum/models/network/common/abs_seq_id_ws_msg.dart';
-import 'package:brorum/models/network/session/session_simple_model.dart';
+import 'package:brorum/models/ws_msgs/circle/abs_circle_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_member_model.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_replica_info_model.dart';
+import 'package:brorum/models/ws_msgs/common/abs_seq_id_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/session/session_simple_model.dart';
 
 /// This class represents the websocket message received by the client to get the global information
 /// about the circle.

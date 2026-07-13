@@ -4,8 +4,8 @@
 
 import 'package:act_dart_utility/act_dart_utility.dart';
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
-import 'package:brorum/models/network/session/session_member_model.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/session/session_member_model.dart';
 import 'package:brorum/types/network/session_role_privacy.dart';
 import 'package:flutter/foundation.dart';
 

@@ -7,6 +7,18 @@ themes:
   # The default theme to use when the app is launched for the first time.
   default: nordic_calm
 
+# This is the configuration linked to the bro app
+bro:
+  # This is the configuration of circles in the app
+  circles:
+    # The token configuration for the circles
+    token:
+      # The size of the token used to identify the circles, in number of characters.
+      size: 8
+
+      # Whether the token used to identify the circles should contain special characters or not.
+      addSpecialChars: false
+
 # The licenses configuration
 licenses:
   # The extra elements and their licenses

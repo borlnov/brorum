@@ -4,7 +4,7 @@
 
 import 'package:act_dart_utility/act_dart_utility.dart';
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
 
 /// This class represents the information about the replica member of a circle.
 class CircleReplicaInfoModel extends AbsWsMsg<CircleReplicaInfoModel> {

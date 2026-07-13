@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
-import 'package:brorum/models/network/circle/mixin_member_name_ws_msg.dart';
-import 'package:brorum/models/network/common/mixin_member_uuid_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/mixin_member_name_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/mixin_member_uuid_ws_msg.dart';
 
 /// This class represents a member of a circle.
 class CircleMemberModel extends AbsWsMsg<CircleMemberModel>

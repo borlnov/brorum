@@ -4,7 +4,7 @@
 
 import 'package:act_dart_utility/act_dart_utility.dart';
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
 import 'package:flutter/foundation.dart';
 
 /// This is the abstract class representing a websocket message with an event sequence id.

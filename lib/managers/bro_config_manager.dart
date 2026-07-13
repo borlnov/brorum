@@ -8,6 +8,7 @@ import 'package:act_http_server_manager/act_http_server_manager.dart';
 import 'package:act_intl/act_intl.dart';
 import 'package:act_licenses_manager/act_licenses_manager.dart';
 import 'package:act_themes_manager/act_themes_manager.dart';
+import 'package:brorum/models/circles_config.dart';
 
 /// Builder of the [BroConfigBuilder]
 class BroConfigBuilder extends AbstractConfigBuilder<BroConfigManager> {
@@ -21,10 +22,11 @@ class BroConfigBuilder extends AbstractConfigBuilder<BroConfigManager> {
 /// Add configuration variables here as needed.
 class BroConfigManager extends AbsUsualConfigManager
     with MixinLocaleConfig, MixinThemesConfig, MixinLicensesConfig, MixinHttpServerConfig {
-  // Add configuration variables here as the project evolves.
-  // Example:
-  // final serverHostname = const ConfigVar<String>("server.hostname");
-  // final serverPort = const ConfigVar<int>("server.port");
+  /// The json key of the circles config in the json map.
+  final circlesConfig = const NotNullParserConfigVar.crashIfNull(
+    "bro.circles",
+    parser: CirclesConfig.tryToParseFromJson,
+  );
 
   /// Class constructor
   BroConfigManager() : super(logger: appLogger());

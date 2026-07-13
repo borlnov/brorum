@@ -6,14 +6,14 @@ import 'dart:async';
 
 import 'package:act_global_manager/act_global_manager.dart';
 import 'package:act_websocket_server_manager/act_websocket_server_manager.dart';
-import 'package:brorum/models/network/circle/circle_global_info_ws_msg.dart';
-import 'package:brorum/models/network/circle/circle_join_ws_msg.dart';
-import 'package:brorum/models/network/circle/circle_my_info_ws_msg.dart';
-import 'package:brorum/models/network/circle/circle_quit_ws_msg.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
-import 'package:brorum/models/network/common/error_ws_msg.dart';
-import 'package:brorum/models/network/common/sync_request_ws_msg.dart';
-import 'package:brorum/models/network/replica/replica_info_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_global_info_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_join_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_my_info_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/circle_quit_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/error_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/sync_request_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/replica/replica_info_ws_msg.dart';
 import 'package:brorum/types/network/circles_ws_event.dart';
 
 /// This is the websocket channel service to represent a websocket connection with the backend for
@@ -114,7 +114,7 @@ class BroWsChannelService extends AbsWsEventChannelService<CirclesWsEvent> {
     controller.add(msg);
   }
 
-  /// {@macro act_life_cycle.MixinWithLifeCycleDispose.disposeLifeCycle}
+  /// {@macro act_foundation.MixinWithLifeCycleDispose.disposeLifeCycle}
   @override
   Future<void> disposeLifeCycle() async {
     await Future.wait([

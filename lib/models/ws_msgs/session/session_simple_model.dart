@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/common/abs_ws_msg.dart';
-import 'package:brorum/models/network/session/mixin_simple_session_ws_msg.dart';
-import 'package:brorum/models/network/session/session_member_model.dart';
+import 'package:brorum/models/ws_msgs/common/abs_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/session/mixin_simple_session_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/session/session_member_model.dart';
 import 'package:brorum/types/network/session_role_privacy.dart';
 
 /// This class represents a simple session, with only the basic information about the session and

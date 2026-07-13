@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import 'package:act_global_manager/act_global_manager.dart';
-import 'package:brorum/models/network/circle/abs_circle_ws_msg.dart';
-import 'package:brorum/models/network/common/abs_seq_id_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/circle/abs_circle_ws_msg.dart';
+import 'package:brorum/models/ws_msgs/common/abs_seq_id_ws_msg.dart';
 
 /// This class represents the websocket message send by the client to quit a circle.
 class CircleQuitWsMsg extends AbsCircleWsMsg<CircleQuitWsMsg> {
