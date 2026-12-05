@@ -85,7 +85,18 @@ class CirclesManager extends AbsWithLifeCycle {
         }
 
         final serverInstance = CircleServerInstanceService(handler: handler);
+        await serverInstance.initLifeCycle();
         _circlesServerInstances[circleUuid] = serverInstance;
         return serverInstance;
       });
+
+  /// {@macro act_foundation.MixinWithLifeCycleDispose.disposeLifeCycle}
+  @override
+  Future<void> disposeLifeCycle() async {
+    await Future.wait(
+      _circlesServerInstances.values.map((instance) => instance.disposeLifeCycle()),
+    );
+
+    await super.disposeLifeCycle();
+  }
 }

@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:act_global_manager/act_global_manager.dart';
 import 'package:act_websocket_server_manager/act_websocket_server_manager.dart';
+import 'package:brorum/managers/circles/circles_manager.dart';
 import 'package:brorum/models/ws_msgs/circle/circle_global_info_ws_msg.dart';
 import 'package:brorum/models/ws_msgs/circle/circle_join_ws_msg.dart';
 import 'package:brorum/models/ws_msgs/circle/circle_my_info_ws_msg.dart';
@@ -52,6 +53,7 @@ class BroWsChannelService extends AbsWsEventChannelService<CirclesWsEvent> {
         data: data,
         tryToParseFromJsonFunc: CircleJoinWsMsg.tryToParseFromJson,
         controller: _circleJoinController,
+        extraCallbackOnSuccess: _manageCircleJoinEvent,
       ),
     );
     registerEventCallback(
@@ -93,13 +95,14 @@ class BroWsChannelService extends AbsWsEventChannelService<CirclesWsEvent> {
 
   /// This is a helper function to parse the received message from the client and add it to the
   /// corresponding stream controller.
-  void _callbackForCircle<M extends AbsWsMsg<M>>({
+  Future<void> _callbackForCircle<M extends AbsWsMsg<M>>({
     // The message received can be string or binaries
     // ignore: avoid_annotating_with_dynamic
     required dynamic data,
     required M? Function(Map<String, dynamic> json) tryToParseFromJsonFunc,
     required StreamController<M> controller,
-  }) {
+    Future<void> Function(M msg)? extraCallbackOnSuccess,
+  }) async {
     if (data is! Map<String, dynamic>) {
       appLogger().w("The received data is not a json map, we can't parse it. data: $data");
       return;
@@ -111,7 +114,13 @@ class BroWsChannelService extends AbsWsEventChannelService<CirclesWsEvent> {
       return;
     }
 
+    await extraCallbackOnSuccess?.call(msg);
+
     controller.add(msg);
+  }
+
+  Future<void> _manageCircleJoinEvent(CircleJoinWsMsg message) async {
+    final circleManager = globalGetIt().get<CirclesManager>();
   }
 
   /// {@macro act_foundation.MixinWithLifeCycleDispose.disposeLifeCycle}
